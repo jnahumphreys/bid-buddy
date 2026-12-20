@@ -4,6 +4,8 @@ Auction fee calculator: work out your max bid from a budget, or the total cost o
 
 React + Tailwind CSS single page app, installable as a PWA and works offline.
 
+Live: https://jnahumphreys.github.io/bid-buddy/
+
 ## V1 scope
 
 - **Calculator**: Max bid / Total cost, keypad and Quick bid pad, Fees sheet (optional fee switches), Breakdown sheet.
