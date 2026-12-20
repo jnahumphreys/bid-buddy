@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Short phone screens (e.g. iPhone SE, or Safari with toolbars): tighten the calculator so the result stays above the fold. */
+@custom-variant short (@media (max-height: 740px));
+
+/* Tokens from the Design system page (F1 Colour, F2 Typography, F3 Radius / spacing). Inter only. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1e1b18;
+  --color-cream: #fffdf8;
+  --color-paper: #f6f1e9;
+  --color-orange: #b4440b;
+  --color-tint: #f1dfd2;
+  --color-tint-pressed: #e6cbb8;
+  --color-label: #8a3208;
+  --color-muted: #6b6259;
+  --color-rule: #e2d7c7;
+  --color-track: #ede5d8;
+  --color-soft-ink: #4f4740;
+  --color-ink-pressed: #3a3530;
+  --color-tab-off: #cfc3b2;
+  --color-input-border: #e9e0d2;
+  --color-danger: #b42318;
+  --color-danger-pressed: #8f1c13;
+  --color-danger-tint: #f8e1de;
+  --color-danger-tint-pressed: #f1cfc9;
+  --color-scrim: rgb(30 27 24 / 0.32);
+
+  --radius-knob: 4px;
+  --radius-small: 8px;
+  --radius-row: 9px;
+  --radius-control: 10px;
+  --radius-active-tab: 11px;
+  --radius-card: 12px;
+  --radius-large: 13px;
+  --radius-key: 14px;
+  --radius-tab-bar: 16px;
+  --radius-sheet: 20px;
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-sheet { animation: sheet-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.animate-fade { animation: fade-in 0.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet, .animate-fade { animation: none; }
+}
