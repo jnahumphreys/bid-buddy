@@ -4,8 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import pkg from "./package.json" with { type: "json" };
 
-// Served from https://<user>.github.io/bid-buddy/
-const base = process.env.BASE_PATH ?? "/bid-buddy/";
+// Served from https://<user>.github.io/bid-buddy-web/
+const base = process.env.BASE_PATH ?? "/bid-buddy-web/";
 
 export default defineConfig({
   base,
