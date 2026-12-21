@@ -34,8 +34,20 @@ describe("FeeMath", () => {
     expect(m.maxBid(4, [])).toBeNull();
   });
 
-  it("tax on hammer is always applied", () => {
-    const t = fee({ type: "taxOnHammer", isOptional: true });
+  it("applies compulsory tax on hammer", () => {
+    const t = fee({ type: "taxOnHammer" });
+    expect(new FeeMath([t], 20).total(100, [])).toBe(120);
+  });
+
+  it("applies optional tax on hammer only when on", () => {
+    const t = fee({ id: "vat", type: "taxOnHammer", isOptional: true });
+    const m = new FeeMath([t], 20);
+    expect(m.total(100, [])).toBe(100);
+    expect(m.total(100, ["vat"])).toBe(120);
+  });
+
+  it("never adds tax on top of tax on hammer", () => {
+    const t = fee({ type: "taxOnHammer", addTax: true });
     expect(new FeeMath([t], 20).total(100, [])).toBe(120);
   });
 });
