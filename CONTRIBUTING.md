@@ -18,7 +18,7 @@
 
 ## Releases
 
-1. Open a PR from `development` into `main`. Once approved, merge it.
+1. Open a PR from `development` into `main`. Once approved, merge it with a **merge commit** (not squash), so every feature commit reaches the changelog.
 2. release-please opens a release PR on `main` that bumps `package.json` and updates `CHANGELOG.md`, based on the conventional commits since the last release.
 3. Merging the release PR tags `vX.Y.Z`, publishes a GitHub Release and deploys. The version shows in the app under Settings > Version.
 
