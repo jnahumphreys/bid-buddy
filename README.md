@@ -30,3 +30,7 @@ npm run build      # production build in dist/
 ```
 
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`).
+
+## Contributing and releases
+
+Branching, conventional commits, versioning and releases are described in [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
