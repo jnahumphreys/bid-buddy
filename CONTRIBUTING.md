@@ -14,7 +14,7 @@
 2. Branch off `development`: `git switch -c feat/12-saved-lots origin/development`.
 3. Commit using [Conventional Commits](https://www.conventionalcommits.org) (`feat: …`, `fix: …`, `chore: …`). A commit-msg hook checks this locally.
 4. Open a PR into `development` with a conventional title and `Closes #12` in the body.
-5. Checks must pass and James must approve. The PR is **squash merged** (the PR title becomes the commit) and the branch is deleted automatically. Issues named with `Closes #N` in the PR body are closed on merge.
+5. Checks must pass and James must approve. The PR is **squash merged** (the PR title becomes the commit) and the branch is deleted automatically. Put `Closes #N` in the PR body; the squash commit carries it, and GitHub closes the issue when the release reaches `main`.
 
 ## Releases
 
