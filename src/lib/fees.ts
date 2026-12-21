@@ -11,7 +11,7 @@ export const FEE_TYPES: { value: FeeType; title: string; subtitle: string }[] = 
 /**
  * A user-defined auction fee.
  * - Percentage fees are charged on the hammer price only (no compounding).
- * - Tax on hammer has no value and no toggles: always compulsory, uses the global tax rate.
+ * - Tax on hammer has no value and no "add tax" toggle: it uses the global tax rate. It can be optional.
  */
 export interface Fee {
   id: string;
@@ -29,7 +29,7 @@ export interface Settings {
   taxRate: number;
 }
 
-export const isOptional = (f: Fee) => (f.type === "taxOnHammer" ? false : f.isOptional);
+export const isOptional = (f: Fee) => f.isOptional;
 const addsTax = (f: Fee) => (f.type === "taxOnHammer" ? false : f.addTax);
 
 /** Multiplier on the hammer this fee adds, e.g. 0.30 for 25% + 20% VAT. */

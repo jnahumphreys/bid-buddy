@@ -21,7 +21,7 @@ export function FeeDetailsSheet({ original, onDone }: { original: Fee | null; on
     const l = label.trim();
     if (!l) return null;
     const base: Fee = original ?? { id: crypto.randomUUID(), label: l, details: "", type, value: 0, addTax: false, isOptional: false };
-    if (type === "taxOnHammer") return { ...base, label: l, details: details.trim(), type, value: 0, addTax: false, isOptional: false };
+    if (type === "taxOnHammer") return { ...base, label: l, details: details.trim(), type, value: 0, addTax: false, isOptional: optional };
     const v = parse(value);
     if (v === null || v <= 0) return null;
     return { ...base, label: l, details: details.trim(), type, value: v, addTax, isOptional: optional };
@@ -65,16 +65,15 @@ export function FeeDetailsSheet({ original, onDone }: { original: Fee | null; on
           {type === "fixed" && (
             <Field label="Amount" placeholder="0.00" value={value} onChange={setValue} decimal prefix={currencySymbol(settings.currencyCode)} />
           )}
-          {type === "taxOnHammer" ? (
-            <HelpText className="px-1">
-              Charged at the tax rate in Settings ({percent(settings.taxRate)}) on the hammer price. Always applied.
-            </HelpText>
-          ) : (
-            <GroupedCard>
-              <ToggleRow title="Add tax" help={`Adds ${percent(settings.taxRate)} ${taxName}, set in Settings`} on={addTax} onChange={setAddTax} />
-              <ToggleRow title="Optional fee" help="Switch it on or off per lot" on={optional} onChange={setOptional} />
-            </GroupedCard>
+          {type === "taxOnHammer" && (
+            <HelpText className="px-1">Charged at the tax rate in Settings ({percent(settings.taxRate)}) on the hammer price.</HelpText>
           )}
+          <GroupedCard>
+            {type !== "taxOnHammer" && (
+              <ToggleRow title="Add tax" help={`Adds ${percent(settings.taxRate)} ${taxName}, set in Settings`} on={addTax} onChange={setAddTax} />
+            )}
+            <ToggleRow title="Optional fee" help="Switch it on or off per lot" on={optional} onChange={setOptional} />
+          </GroupedCard>
           {original && (
             <Button kind="destructive" size="large" full className="mt-2" onClick={() => setConfirm("delete")}>
               Delete fee
