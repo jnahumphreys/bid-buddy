@@ -2,6 +2,13 @@
 
 All notable changes to Bid Buddy are recorded here. Entries are generated from [Conventional Commits](https://www.conventionalcommits.org) by [release-please](https://github.com/googleapis/release-please), and versions follow [Semantic Versioning](https://semver.org).
 
+## [1.1.1](https://github.com/jnahumphreys/bid-buddy/compare/v1.1.0...v1.1.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* stop iOS zooming in on focused inputs ([#13](https://github.com/jnahumphreys/bid-buddy/issues/13)) ([bd01c06](https://github.com/jnahumphreys/bid-buddy/commit/bd01c067210a66c5b184bca530800ab84b50ed33)), closes [#12](https://github.com/jnahumphreys/bid-buddy/issues/12)
+
 ## [1.1.0](https://github.com/jnahumphreys/bid-buddy/compare/v1.0.0...v1.1.0) (2026-12-21)
 
 
