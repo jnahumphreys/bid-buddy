@@ -10,9 +10,7 @@ import "./index.css";
 import App from "./App";
 import { loadState } from "./lib/store";
 import { requestPersistence } from "./lib/storage";
-import { preventInputZoom } from "./lib/viewport";
 
-preventInputZoom();
 registerSW({ immediate: true });
 
 loadState().finally(() => {
