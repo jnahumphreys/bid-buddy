@@ -13,7 +13,7 @@
 1. Open (or pick) a GitHub issue.
 2. Branch off `development`: `git switch -c feat/12-saved-lots origin/development`.
 3. Commit using [Conventional Commits](https://www.conventionalcommits.org) (`feat: …`, `fix: …`, `chore: …`). A commit-msg hook checks this locally.
-4. Open a PR into `development` with a conventional title and `Closes #12` in the body.
+4. Push the branch. The Open PR workflow opens a PR into `development` as `github-actions[bot]`, titled from the first commit, with `Closes #12` in the body and James as reviewer. Then edit the PR to fill in the description: GitHub doesn't start checks for a PR a bot opens, and the edit (or another push) starts them.
 5. Checks must pass and James must approve. The PR is **squash merged** (the PR title becomes the commit) and the branch is deleted automatically. Put `Closes #N` in the PR body; the squash commit carries it, and GitHub closes the issue when the release reaches `main`.
 
 ## Releases
