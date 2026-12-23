@@ -29,7 +29,7 @@ export function Calculator() {
 
   return (
     <div className="flex h-full flex-col overflow-y-auto px-5">
-      <h1 className="pt-2.5 text-[34px] leading-[41px] font-extrabold tracking-[-0.8px] short:text-[28px] short:leading-[34px]">Calculator</h1>
+      <h1 className="text-[34px] leading-[41px] font-extrabold tracking-[-0.8px] short:text-[28px] short:leading-[34px]">Calculator</h1>
 
       <div className="mt-3 short:mt-2">
         <Segmented<CalcMode>

@@ -35,7 +35,7 @@ export function ManageFees() {
 
   return (
     <div className="h-full overflow-y-auto px-5 pb-6">
-      <div className="flex items-center justify-between pt-2.5">
+      <div className="flex items-center justify-between">
         <h1 className="text-[34px] leading-[41px] font-extrabold tracking-[-0.8px]">Manage fees</h1>
         {s.fees.length > 0 && (
           <IconButton kind="primary" label="New fee" onClick={() => setCreating(true)}>
