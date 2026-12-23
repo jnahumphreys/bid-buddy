@@ -2,6 +2,13 @@
 
 All notable changes to Bid Buddy are recorded here. Entries are generated from [Conventional Commits](https://www.conventionalcommits.org) by [release-please](https://github.com/googleapis/release-please), and versions follow [Semantic Versioning](https://semver.org).
 
+## [1.1.2](https://github.com/jnahumphreys/bid-buddy/compare/v1.1.1...v1.1.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* stop iOS blurring screen titles in the installed app ([#19](https://github.com/jnahumphreys/bid-buddy/issues/19)) ([8fe465a](https://github.com/jnahumphreys/bid-buddy/commit/8fe465af3a5c75c7d4b864a221955ded301134d6)), closes [#18](https://github.com/jnahumphreys/bid-buddy/issues/18)
+
 ## [1.1.1](https://github.com/jnahumphreys/bid-buddy/compare/v1.1.0...v1.1.1) (2026-12-22)
 
 
