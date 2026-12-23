@@ -40,6 +40,10 @@
 }
 
 @layer base {
+  :root {
+    /* Space above every screen title. Keep the 12px: the iOS top edge strip in App.tsx needs more than 10px. */
+    --top-edge: calc(env(safe-area-inset-top, 0px) + 12px);
+  }
   html, body, #root {
     height: 100%;
   }
