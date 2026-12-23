@@ -15,7 +15,9 @@ const TABS: { tab: Tab; title: string; Icon: ComponentType<{ className?: string 
 export default function App() {
   const [tab, setTab] = useState<Tab>("calculator");
   return (
-    <div className="mx-auto flex h-dvh max-w-[480px] flex-col pt-[env(safe-area-inset-top)]">
+    <div className="mx-auto flex h-dvh max-w-[480px] flex-col pt-(--top-edge)">
+      {/* iOS 26+ blurs the top of installed web apps unless a fixed, opaque, full-width element more than 10px tall sits there. */}
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 h-(--top-edge) bg-paper" />
       <main className="min-h-0 flex-1">
         {tab === "calculator" && <Calculator />}
         {tab === "fees" && <ManageFees />}

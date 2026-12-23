@@ -25,7 +25,7 @@ export function Settings() {
 
   return (
     <div className="h-full overflow-y-auto px-5 pb-6">
-      <h1 className="pt-2.5 text-[34px] leading-[41px] font-extrabold tracking-[-0.8px]">Settings</h1>
+      <h1 className="text-[34px] leading-[41px] font-extrabold tracking-[-0.8px]">Settings</h1>
 
       <div className="mt-[18px] flex flex-col gap-[18px]">
         <Select
