@@ -1,6 +1,6 @@
 {
   "name": "bid-buddy",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Bid Buddy V1: auction fee calculator (React + Tailwind PWA)",
   "scripts": {
     "dev": "vite",
