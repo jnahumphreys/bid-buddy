@@ -47,10 +47,14 @@
   html, body, #root {
     height: 100%;
   }
+  /* Screens and sheets scroll themselves, so the page never should. Set on html, not body, to stop pull to refresh on iOS. */
+  html {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
   body {
     @apply bg-paper text-ink font-sans antialiased;
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior: none;
   }
   button {
     cursor: pointer;
