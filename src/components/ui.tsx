@@ -248,12 +248,15 @@ export function Sheet({
   children,
   label,
   tall,
+  stacked,
 }: {
   open: boolean;
   onClose: () => void;
   children: ReactNode;
   label: string;
   tall?: boolean;
+  /** Opens over another sheet, so the page behind is dimmed twice. */
+  stacked?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
@@ -281,6 +284,11 @@ export function Sheet({
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center">
       <div className="animate-fade absolute inset-0 bg-scrim" onClick={onClose} />
+      {/* iOS 26+ colours the status bar from the topmost fixed, solid, full-width element at the top edge, so repeat App's strip in the dimmed colour. */}
+      <div
+        aria-hidden
+        className={cx("pointer-events-none fixed inset-x-0 top-0 h-(--top-edge)", stacked ? "bg-paper-dimmed-twice" : "bg-paper-dimmed")}
+      />
       <div
         ref={ref}
         role="dialog"
@@ -353,7 +361,7 @@ export function ConfirmSheet({
   onCancel: () => void;
 }) {
   return (
-    <Sheet open={open} onClose={onCancel} label={title}>
+    <Sheet open={open} onClose={onCancel} label={title} stacked>
       <div className="px-5 pt-5 pb-[calc(34px+env(safe-area-inset-bottom))]">
         <h2 className="text-[18px] font-bold text-ink">{title}</h2>
         <p className="mt-1.5 text-[15px] text-soft-ink">{message}</p>

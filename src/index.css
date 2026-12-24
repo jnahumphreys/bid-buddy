@@ -26,6 +26,9 @@
   --color-danger-tint: #f8e1de;
   --color-danger-tint-pressed: #f1cfc9;
   --color-scrim: rgb(30 27 24 / 0.32);
+  /* Paper under one scrim, and under two (a sheet over a sheet). Solid, for the iOS status bar: see Sheet in ui.tsx. */
+  --color-paper-dimmed: #b1aca6;
+  --color-paper-dimmed-twice: #827f79;
 
   --radius-knob: 4px;
   --radius-small: 8px;
