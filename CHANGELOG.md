@@ -2,6 +2,13 @@
 
 All notable changes to Bid Buddy are recorded here. Entries are generated from [Conventional Commits](https://www.conventionalcommits.org) by [release-please](https://github.com/googleapis/release-please), and versions follow [Semantic Versioning](https://semver.org).
 
+## [1.1.3](https://github.com/jnahumphreys/bid-buddy/compare/v1.1.2...v1.1.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* disable pull to refresh on iOS ([#23](https://github.com/jnahumphreys/bid-buddy/issues/23)) ([d12ff93](https://github.com/jnahumphreys/bid-buddy/commit/d12ff934965de0acbc0ea45551dc9279628d7076)), closes [#22](https://github.com/jnahumphreys/bid-buddy/issues/22)
+
 ## [1.1.2](https://github.com/jnahumphreys/bid-buddy/compare/v1.1.1...v1.1.2) (2026-12-23)
 
 
