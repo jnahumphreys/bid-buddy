@@ -242,6 +242,24 @@ export function Select<T extends string>({
 }
 
 // O4 Sheets: Paper, 20px top corners, scrim. Esc / scrim tap closes.
+// The scrim itself is Backdrop, which stays mounted so it can fade out too.
+const scrim = "dim-fade pointer-events-none fixed inset-0 bg-scrim opacity-0";
+
+export const Backdrop = () => (
+  <>
+    <div aria-hidden className={cx(scrim, "z-30 group-has-data-sheet:opacity-100")} />
+    <div aria-hidden className={cx(scrim, "z-50 group-has-data-[sheet=stacked]:opacity-100")} />
+    {/*
+      iOS 26+ blurs the top of installed web apps unless a fixed, opaque, full-width element more than 10px tall sits there.
+      It also takes the status bar colour from that element, and fades to a new colour over 100ms by itself.
+      So the strip switches colour at once for iOS to pick up, while the cover inside it fades in step with the scrim.
+    */}
+    <div aria-hidden className="top-edge pointer-events-none fixed inset-x-0 top-0 z-70 h-(--top-edge) bg-(--top-edge-color)">
+      <div className="dim-fade h-full bg-(--top-edge-color)" />
+    </div>
+  </>
+);
+
 export function Sheet({
   open,
   onClose,
@@ -282,13 +300,8 @@ export function Sheet({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center">
-      <div className="animate-fade absolute inset-0 bg-scrim" onClick={onClose} />
-      {/* iOS 26+ colours the status bar from the topmost fixed, solid, full-width element at the top edge, so repeat App's strip in the dimmed colour. */}
-      <div
-        aria-hidden
-        className={cx("pointer-events-none fixed inset-x-0 top-0 h-(--top-edge)", stacked ? "bg-paper-dimmed-twice" : "bg-paper-dimmed")}
-      />
+    <div data-sheet={stacked ? "stacked" : "base"} className={cx("fixed inset-0 flex items-end justify-center", stacked ? "z-60" : "z-40")}>
+      <div className="absolute inset-0" onClick={onClose} />
       <div
         ref={ref}
         role="dialog"

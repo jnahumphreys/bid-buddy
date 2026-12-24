@@ -26,7 +26,7 @@
   --color-danger-tint: #f8e1de;
   --color-danger-tint-pressed: #f1cfc9;
   --color-scrim: rgb(30 27 24 / 0.32);
-  /* Paper under one scrim, and under two (a sheet over a sheet). Solid, for the iOS status bar: see Sheet in ui.tsx. */
+  /* Paper under one scrim, and under two (a sheet over a sheet). Solid, for the iOS status bar: see Backdrop in ui.tsx. */
   --color-paper-dimmed: #b1aca6;
   --color-paper-dimmed-twice: #827f79;
 
@@ -80,12 +80,14 @@
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 .animate-sheet { animation: sheet-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1); }
-.animate-fade { animation: fade-in 0.2s ease-out; }
+
+/* Same timing as the iOS status bar's own colour fade, so the page and status bar dim together. */
+.dim-fade { transition: 100ms linear; transition-property: opacity, background-color; }
+
+.top-edge { --top-edge-color: var(--color-paper); }
+:has([data-sheet]) > .top-edge { --top-edge-color: var(--color-paper-dimmed); }
+:has([data-sheet="stacked"]) > .top-edge { --top-edge-color: var(--color-paper-dimmed-twice); }
 @media (prefers-reduced-motion: reduce) {
-  .animate-sheet, .animate-fade { animation: none; }
+  .animate-sheet { animation: none; }
 }
